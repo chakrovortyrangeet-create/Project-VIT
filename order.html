@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Up | Kitchen Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon"></span>
+            <div>
+                <h1>ORDER UP</h1>
+                <p>KITCHEN COMMAND CENTER</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <span class="live-indicator">● KITCHEN OPEN</span>
+            <span id="today"></span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR EVENT. YOUR KITCHEN. YOUR RULES.</p>
+                <h2>Let's get cooking, Chef! </h2>
+                <p>Every task is an order. Every member is a chef. Let's serve success.</p>
+            </div>
+
+            <button class="primary-btn" id="addOrderBtn">
+                + New Order
+            </button>
+        </section>
+
+        <section class="summary">
+
+            <div class="stat-card">
+                <span class="stat-icon"></span>
+                <p>TOTAL ORDERS</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon"></span>
+                <p>PENDING ORDERS</p>
+                <h2 id="pendingOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon"></span>
+                <p>SERVED ORDERS</p>
+                <h2 id="servedOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon"></span>
+                <p>ACTIVE CHEFS</p>
+                <h2 id="activeChefs">0</h2>
+            </div>
+
+        </section>
+
+        <section class="chef-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TEAM PERFORMANCE</p>
+                    <h2>Meet the Chefs </h2>
+                </div>
+            </div>
+
+            <div class="chef-management">
+
+                <input
+                    type="text"
+                    id="newChefName"
+                    placeholder="Enter chef's name"
+                    maxlength="40"
+                >
+
+                <button class="primary-btn" id="addChefBtn" type="button">
+                    + Add Chef
+                </button>
+
+            </div>
+
+            <p id="chefMessage" class="chef-message" aria-live="polite"></p>
+
+            <div class="chef-list" id="chefStats"></div>
+
+        </section>
+
+        <section class="board-section">
+
+            <div class="board-heading">
+
+                <div>
+                    <p class="eyebrow">THE DAILY SERVICE</p>
+                    <h2>Kitchen Order Board</h2>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search orders or chefs..."
+                    >
+
+                    <select id="priorityFilter">
+                        <option value="All">All priorities</option>
+                        <option value="High">High priority</option>
+                        <option value="Medium">Medium priority</option>
+                        <option value="Low">Low priority</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="board">
+
+                <section class="column todo-column">
+
+                    <div class="column-heading">
+                        <h3> To Do</h3>
+                        <span id="todoCount">0</span>
+                    </div>
+
+                    <div
+                        class="order-list"
+                        id="todoList"
+                        data-status="todo"
+                    >
+                        <p class="empty-message">No pending orders!</p>
+                    </div>
+
+                </section>
+
+                <section class="column progress-column">
+
+                    <div class="column-heading">
+                        <h3> In Progress</h3>
+                        <span id="progressCount">0</span>
+                    </div>
+
+                    <div
+                        class="order-list"
+                        id="progressList"
+                        data-status="progress"
+                    >
+                        <p class="empty-message">Nothing cooking yet!</p>
+                    </div>
+
+                </section>
+
+                <section class="column served-column">
+
+                    <div class="column-heading">
+                        <h3> Served</h3>
+                        <span id="servedCount">0</span>
+                    </div>
+
+                    <div
+                        class="order-list"
+                        id="servedList"
+                        data-status="served"
+                    >
+                        <p class="empty-message">No orders served yet!</p>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <section class="api-section">
+
+            <div class="api-info">
+
+                <p class="eyebrow">THE SECRET INGREDIENT</p>
+
+                <h2> Event QR Generator</h2>
+
+                <p>
+                    Generate a QR code for your club's registration link.
+                    Let guests scan and register!
+                </p>
+
+                <input
+                    type="url"
+                    id="registrationLink"
+                    placeholder="https://your-event-registration-link.com"
+                >
+
+                <button class="primary-btn" id="generateQR">
+                    Generate QR Code
+                </button>
+
+                <p id="qrStatus" aria-live="polite">
+                    Ready to generate your event QR code.
+                </p>
+
+                <button id="retryQR" class="secondary-btn hidden">
+                    Try Again
+                </button>
+
+            </div>
+
+            <div class="qr-display">
+
+                <div id="qrPlaceholder">
+                    <span></span>
+                    <p>Your QR code will appear here</p>
+                </div>
+
+                <img
+                    id="qrImage"
+                    class="hidden"
+                    alt="Event registration QR code"
+                >
+
+                <a
+                    id="downloadQR"
+                    class="hidden"
+                    download="order-up-qr.png"
+                >
+                    Download QR Code ↓
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p> ORDER UP — Good teams make great kitchens.</p>
+            <p>Made for the people who make events happen.</p>
+        </footer>
+
+    </main>
+
+    <div class="modal hidden" id="orderModal">
+
+        <div class="modal-content">
+
+            <div class="modal-heading">
+
+                <div>
+                    <p class="eyebrow">KITCHEN TICKET</p>
+                    <h2 id="modalTitle">Create New Order</h2>
+                </div>
+
+                <button
+                    id="closeModal"
+                    class="close-btn"
+                    aria-label="Close"
+                    type="button"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="orderForm">
+
+                <input type="hidden" id="orderId">
+
+                <label for="orderTitle">Order Title *</label>
+
+                <input
+                    type="text"
+                    id="orderTitle"
+                    placeholder="e.g. Design event posters"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="orderDescription">Description</label>
+
+                <textarea
+                    id="orderDescription"
+                    placeholder="What needs to be done?"
+                    maxlength="300"
+                ></textarea>
+
+                <label for="orderDeadline">Deadline *</label>
+
+                <input
+                    type="date"
+                    id="orderDeadline"
+                    required
+                >
+
+                <label for="orderPriority">Priority *</label>
+
+                <select id="orderPriority" required>
+                    <option value="">Select priority</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label for="orderChef">Assign Chef *</label>
+
+                <select id="orderChef" required>
+                    <option value="">Select a chef</option>
+                </select>
+
+                <p
+                    id="formError"
+                    class="form-error"
+                    aria-live="polite"
+                ></p>
+
+                <div class="form-buttons">
+
+                    <button
+                        type="button"
+                        id="cancelModal"
+                        class="secondary-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="saveOrderBtn"
+                    >
+                        Create Order
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
