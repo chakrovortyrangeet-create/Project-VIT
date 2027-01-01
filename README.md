@@ -88,8 +88,8 @@ The application uses the browser's LocalStorage to preserve chef and order infor
 
 Screenshots
 Main Dashboard
-![Main Dashboard](screenshots/dashboard.png)
+![Main Dashboard](PROJECT-VIT/dashboard.png)
 Order Management
-![Order Management](screenshots/order-management.png)
+![Order Management](PROJECT-VIT/order-management.png)
 QR Code Generator
-![QR Code Generator](screenshots/qr-generator.png)
+![QR Code Generator](PROJECT-VIT/qr-generator.png)
