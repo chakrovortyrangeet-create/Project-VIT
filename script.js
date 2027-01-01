@@ -45,7 +45,7 @@ const defaultChefs = [
     "Aditi",
     "Arjun",
     "Priya",
-    "You"
+    
 ];
 
 function loadOrders() {
