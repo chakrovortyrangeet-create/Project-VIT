@@ -93,3 +93,5 @@ Order Management
 ![Order Management](order-management.png)
 QR Code Generator
 ![QR Code Generator](qr-generator.png)
+Live Demo
+![Click Here to visit Order up website](https://chakrovortyrangeet-create.github.io/Project-VIT/)
