@@ -92,4 +92,4 @@ Main Dashboard
 Order Management
 ![Order Management](order-management.png)
 QR Code Generator
-![QR Code Generator](Project-VIT/qr-generator.png)
+![QR Code Generator](qr-generator.png)
