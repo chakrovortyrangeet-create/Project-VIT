@@ -90,6 +90,6 @@ Screenshots
 Main Dashboard
 ![Main Dashboard](dashboard.png)
 Order Management
-![Order Management](Project-VIT/order-management.png)
+![Order Management](order-management.png)
 QR Code Generator
 ![QR Code Generator](Project-VIT/qr-generator.png)
